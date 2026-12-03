@@ -1,235 +1,74 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<script>document.documentElement.className += ' js';</script>
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>国家安全 人人有责 · 总体国家安全观二十个重点领域</title>
-<style>
-  :root{
-    --bg:#0a1622; --panel:#12212e; --line:#1e3345;
-    --red:#c6182e; --gold:#d4a24c;
-    --txt:#e8eef3; --dim:#7d93a8;
-    --max:680px;
-  }
-  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-  html,body{margin:0;padding:0;background-color:#0a1622;background:#0a1622;color:#e8eef3}
-  body{
-    font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
-    line-height:1.75;overflow-x:hidden;
-  }
-  .wrap{max-width:680px;margin:0 auto;padding:0 24px}
-
-  /* ---------- hero ---------- */
-  .hero{
-    position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;
-    justify-content:center;padding:80px 0 96px;overflow:hidden;
-  }
-  .hero::before{
-    content:"";position:absolute;inset:-30% -20% auto -20%;height:120vh;
-    background:radial-gradient(circle at 50% 30%,#1b3149 0%,#0c1a27 45%,#0a1622 72%);
-    z-index:-2;
-  }
-  .hero::after{
-    content:"";position:absolute;inset:0;z-index:-1;opacity:.5;
-    background:repeating-linear-gradient(58deg,transparent 0 44px,#0e1d2b 44px 45px);
-  }
-  .kicker{
-    color:#d4a24c;font-size:14px;letter-spacing:.42em;margin-bottom:14px;
-  }
-  .date{color:#7d93a8;font-size:13px;letter-spacing:.3em;margin-bottom:44px}
-  h1{
-    font-size:clamp(56px,17vw,104px);line-height:1.02;margin:0;
-    letter-spacing:.02em;font-weight:800;
-  }
-  h1 .second{
-    display:inline-block;background:#c6182e;color:#fff;
-    padding:0 .12em;margin-top:.1em;
-  }
-  .sub{margin-top:34px;color:#a8bccd;font-size:clamp(15px,4.2vw,18px);letter-spacing:.14em}
-  .scroll{
-    position:absolute;left:50%;bottom:38px;transform:translateX(-50%);
-    color:#7d93a8;font-size:12px;letter-spacing:.3em;text-align:center;
-  }
-  .scroll span{display:block;width:1px;height:44px;margin:12px auto 0;
-    background:linear-gradient(#7d93a8,transparent)}
-
-  /* ---------- sections ---------- */
-  section{padding:88px 0;border-top:1px solid #1e3345}
-  .eyebrow{color:#c6182e;font-size:13px;letter-spacing:.3em;margin-bottom:18px;font-weight:700}
-  h2{font-size:clamp(28px,7.6vw,38px);line-height:1.3;margin:0 0 24px;font-weight:800}
-  p{color:#b9c9d6;margin:0 0 18px;font-size:16px}
-  p strong{color:#fff;font-weight:700}
-
-  .quote{
-    border-left:3px solid #c6182e;padding:6px 0 6px 20px;
-    color:#dbe6ee;font-size:17px;margin:28px 0;
-  }
-
-  /* ---------- fields ---------- */
-  .fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:36px}
-  .field{
-    background:#12212e;border:1px solid #1e3345;border-radius:4px;
-    padding:16px 16px 14px;position:relative;
-  }
-  .field .n{color:#4f6a82;font-size:11px;letter-spacing:.18em}
-  .field .t{font-size:17px;font-weight:700;margin-top:2px}
-  @media(min-width:560px){.fields{grid-template-columns:repeat(4,1fr)}}
-
-  /* ---------- risks ---------- */
-  .risk{display:flex;gap:18px;padding:22px 0;border-bottom:1px solid #1e3345}
-  .risk:last-child{border-bottom:0}
-  .risk .idx{
-    flex:0 0 34px;height:34px;border-radius:50%;border:1px solid #c6182e;
-    color:#c6182e;display:flex;align-items:center;justify-content:center;
-    font-size:14px;font-weight:700;
-  }
-  .risk h3{margin:2px 0 6px;font-size:18px}
-  .risk p{margin:0;font-size:15px}
-
-  /* ---------- hotline ---------- */
-  .hotline{background:#c6182e;padding:72px 0;border-top:0}
-  .hotline .num{
-    font-size:clamp(64px,19vw,104px);font-weight:800;line-height:1;letter-spacing:.02em;
-  }
-  .hotline .cap{margin-top:10px;color:#ffd9de;font-size:14px;letter-spacing:.24em}
-  .hotline p{margin-top:26px;color:#ffe8ea;font-size:15px}
-
-  footer{padding:56px 0 72px;color:#546b80;font-size:13px;text-align:center;line-height:2}
-
-  /* ---------- reveal ---------- */
-  .rv{opacity:1;transform:none}
-  html.js .rv{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.3,1)}
-  html.js .rv.in{opacity:1;transform:none}
-  @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
-</style>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>国家安全 人人有责 · 总体国家安全观</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
+<nav class="nav">
+  <div class="inner">
+    <div class="brand">国家安全 <em>人人有责</em></div>
+    <ul>
+      <li><a class="on" href="index.html">首页</a></li>
+      <li><a href="fields.html">二十个领域</a></li>
+      <li><a href="quiz.html">知识自测</a></li>
+      <li><a href="about.html">关于作品</a></li>
+    </ul>
+  </div>
+</nav>
+
 <header class="hero">
   <div class="wrap">
-    <div class="kicker rv">全民国家安全教育日</div>
-    <div class="date rv">4 · 1 5</div>
-    <h1 class="rv">国家安全<br><span class="second">人人有责</span></h1>
-    <div class="sub rv">总体国家安全观 · 二十个重点领域</div>
+    <div class="kicker">全民国家安全教育日</div>
+    <div class="date">4 · 1 5</div>
+    <h1>国家安全<br><span class="second">人人有责</span></h1>
+    <div class="sub">总体国家安全观 · 二十个重点领域</div>
+    <div class="actions">
+      <a class="btn primary" href="fields.html">看看二十个领域</a>
+      <a class="btn ghost" href="quiz.html">做一次自测</a>
+    </div>
   </div>
-  <div class="scroll">向下滚动<span></span></div>
 </header>
 
 <section>
   <div class="wrap">
-    <div class="eyebrow rv">01　什么是总体国家安全观</div>
-    <h2 class="rv">不只是“间谍片”里的那些事</h2>
-    <p class="rv">很多人以为国家安全离自己很远，是影视剧里的事。实际上，它指的是国家政权、主权、统一和领土完整、人民福祉、经济社会可持续发展等重大利益处于没有危险和不受内外威胁的状态。</p>
-    <div class="quote rv">总体国家安全观的关键在一个“总体”——它把政治、军事、经济、文化、科技、网络、生态、生物等二十个领域放在一张网里看。</div>
-    <p class="rv">一张照片、一次转账、一份“兼职问卷”，都可能成为这张网上的一个漏洞。</p>
+    <div class="eyebrow">关于这个网站</div>
+    <h2>国家安全不是少数人的专业，而是每个普通人的日常选择</h2>
+    <p class="lead">很多人以为国家安全离自己很远，是影视剧里的事。实际上，《国家安全法》把它定义为：国家政权、主权、统一和领土完整、人民福祉、经济社会可持续发展等重大利益，处于没有危险和不受内外威胁的状态。</p>
+    <p>总体国家安全观的关键在一个“总体”——它把政治、军事、经济、文化、科技、网络、生态、生物等二十个领域放在一张网里看。一张照片、一次转账、一份“兼职问卷”，都可能是这张网上的一个漏洞。</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="eyebrow rv">02　二十个重点领域</div>
-    <h2 class="rv">国家安全，究竟包括什么</h2>
-    <div class="fields" id="fields">
-      <div class="field rv"><div class="n">01</div><div class="t">政治安全</div></div>
-      <div class="field rv"><div class="n">02</div><div class="t">军事安全</div></div>
-      <div class="field rv"><div class="n">03</div><div class="t">国土安全</div></div>
-      <div class="field rv"><div class="n">04</div><div class="t">经济安全</div></div>
-      <div class="field rv"><div class="n">05</div><div class="t">金融安全</div></div>
-      <div class="field rv"><div class="n">06</div><div class="t">文化安全</div></div>
-      <div class="field rv"><div class="n">07</div><div class="t">社会安全</div></div>
-      <div class="field rv"><div class="n">08</div><div class="t">科技安全</div></div>
-      <div class="field rv"><div class="n">09</div><div class="t">网络安全</div></div>
-      <div class="field rv"><div class="n">10</div><div class="t">粮食安全</div></div>
-      <div class="field rv"><div class="n">11</div><div class="t">生态安全</div></div>
-      <div class="field rv"><div class="n">12</div><div class="t">资源安全</div></div>
-      <div class="field rv"><div class="n">13</div><div class="t">核安全</div></div>
-      <div class="field rv"><div class="n">14</div><div class="t">海外利益</div></div>
-      <div class="field rv"><div class="n">15</div><div class="t">太空安全</div></div>
-      <div class="field rv"><div class="n">16</div><div class="t">深海安全</div></div>
-      <div class="field rv"><div class="n">17</div><div class="t">极地安全</div></div>
-      <div class="field rv"><div class="n">18</div><div class="t">生物安全</div></div>
-      <div class="field rv"><div class="n">19</div><div class="t">人工智能</div></div>
-      <div class="field rv"><div class="n">20</div><div class="t">数据安全</div></div>
+    <div class="eyebrow">站点导航</div>
+    <div class="cards">
+      <a class="card" href="fields.html">
+        <div class="num">01</div>
+        <h3>二十个重点领域</h3>
+        <p>从政治安全到数据安全，逐一看清国家安全覆盖的范围。</p>
+      </a>
+      <a class="card" href="quiz.html">
+        <div class="num">02</div>
+        <h3>知识自测</h3>
+        <p>5 道题，做完立刻知道哪里还是盲区。</p>
+      </a>
+      <a class="card" href="about.html">
+        <div class="num">03</div>
+        <h3>关于作品</h3>
+        <p>创作说明、团队分工与素材来源。</p>
+      </a>
     </div>
-  </div>
-</section>
-
-<section>
-  <div class="wrap">
-    <div class="eyebrow rv">03　离我们最近的三种风险</div>
-    <h2 class="rv">校园里，风险长什么样</h2>
-
-    <div class="risk rv">
-      <div class="idx">01</div>
-      <div>
-        <h3>网络勾连</h3>
-        <p>社交软件上陌生人以“学术调研”“高薪兼职”搭话，逐步索要校内资料、实验数据或同学信息。</p>
-      </div>
-    </div>
-
-    <div class="risk rv">
-      <div class="idx">02</div>
-      <div>
-        <h3>随手拍照</h3>
-        <p>在实验室、军港、机场周边打卡拍照并上传定位，看似日常，可能泄露敏感设施的位置与结构。</p>
-      </div>
-    </div>
-
-    <div class="risk rv">
-      <div class="idx">03</div>
-      <div>
-        <h3>境外“咨询”</h3>
-        <p>以公司名义付费约稿、约访，题目从行业数据慢慢转向政策文件与内部信息，边界在不知不觉中被推过。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="hotline">
-  <div class="wrap">
-    <div class="num rv">12339</div>
-    <div class="cap rv">公民举报电话</div>
-    <p class="rv">发现危害国家安全的行为或线索，可以拨打 12339，也可以登录国家安全机关举报受理平台。举报人的信息依法受到保护。</p>
   </div>
 </section>
 
 <footer>
   维护国家安全，是每个公民的义务<br>
-  课程实践作品 · 平面媒体 / 新媒体
+  <span class="red">举报电话 12339</span>　·　国家安全教育课程实践作品
 </footer>
 
-<script>
-  // 二十个领域已写进静态 HTML，即使脚本被禁用也能完整显示
-
-  // reveal on scroll —— 任何一步失败都直接全部显示，绝不留下空白页
-  const items = document.querySelectorAll('.rv');
-  const showAll = () => items.forEach(el => el.classList.add('in'));
-
-  try {
-    if (!('IntersectionObserver' in window)) {
-      showAll();
-    } else {
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach(e => {
-          if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-        });
-      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
-
-      items.forEach((el, i) => {
-        if (!el.style.transitionDelay) el.style.transitionDelay = Math.min(i * 35, 300) + 'ms';
-        io.observe(el);
-      });
-
-      // 兜底：1.5 秒后仍未显示的强制显示
-      setTimeout(showAll, 1500);
-    }
-  } catch (err) {
-    showAll();
-  }
-
-</script>
 </body>
 </html>
-
-

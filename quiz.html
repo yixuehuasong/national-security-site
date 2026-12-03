@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>知识自测 · 国家安全 人人有责</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="inner">
+    <div class="brand">国家安全 <em>人人有责</em></div>
+    <ul>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="fields.html">二十个领域</a></li>
+      <li><a class="on" href="quiz.html">知识自测</a></li>
+      <li><a href="about.html">关于作品</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section>
+  <div class="wrap">
+    <div class="eyebrow">五道题</div>
+    <h2>你能答对几道</h2>
+    <p class="lead">选完点下面的按钮，立刻出分，并给出每道题的解析。</p>
+
+    <div id="quiz"></div>
+
+    <button class="submit" id="submitBtn">提交并查看结果</button>
+
+    <div class="score" id="score"></div>
+  </div>
+</section>
+
+<footer>
+  维护国家安全，是每个公民的义务<br>
+  <span class="red">举报电话 12339</span>　·　国家安全教育课程实践作品
+</footer>
+
+<script>
+const QUESTIONS = [
+  {
+    stem: "全民国家安全教育日是每年的哪一天？",
+    opts: ["3 月 15 日", "4 月 15 日", "5 月 12 日", "11 月 9 日"],
+    answer: 1,
+    tip: "4 月 15 日是全民国家安全教育日，2016 年首个，每年一个主题。"
+  },
+  {
+    stem: "发现危害国家安全的线索，应当拨打的举报电话是？",
+    opts: ["12345", "12339", "12315", "12308"],
+    answer: 1,
+    tip: "12339 是国家安全机关受理公民举报的电话，也可以登录举报受理平台。"
+  },
+  {
+    stem: "下列哪一项不属于总体国家安全观的重点领域？",
+    opts: ["网络安全", "生物安全", "娱乐安全", "数据安全"],
+    answer: 2,
+    tip: "总体国家安全观包含政治、军事、经济、网络、生物、数据等二十个领域，没有“娱乐安全”。"
+  },
+  {
+    stem: "在实验室、军港附近拍照并上传带定位的社交媒体，最可能带来的风险是？",
+    opts: ["侵犯他人隐私", "泄露敏感设施信息", "影响交通秩序", "产生版权纠纷"],
+    answer: 1,
+    tip: "位置加影像，等于把设施的坐标和外观一起交出去，这是最容易被忽视的泄密方式。"
+  },
+  {
+    stem: "关于国家安全，下列说法正确的是？",
+    opts: ["只是国家安全机关的事", "离大学生还很远", "每个公民都有维护国家安全的义务", "只与军事有关"],
+    answer: 2,
+    tip: "《国家安全法》规定，维护国家安全是每个公民的义务，也有举报的权利。"
+  }
+];
+
+const LETTERS = ["A", "B", "C", "D"];
+const box = document.getElementById("quiz");
+
+QUESTIONS.forEach((q, qi) => {
+  const el = document.createElement("div");
+  el.className = "q";
+  el.dataset.index = qi;
+
+  let html = '<div class="stem">' + (qi + 1) + ". " + q.stem + "</div>";
+  q.opts.forEach((text, oi) => {
+    html += '<label class="opt" data-opt="' + oi + '">' +
+            '<input type="radio" name="q' + qi + '" value="' + oi + '">' +
+            "<span>" + LETTERS[oi] + "．" + text + "</span></label>";
+  });
+  html += '<div class="tip" id="tip' + qi + '"></div>';
+  el.innerHTML = html;
+  box.appendChild(el);
+});
+
+document.getElementById("submitBtn").addEventListener("click", () => {
+  let correct = 0;
+  let unanswered = 0;
+
+  QUESTIONS.forEach((q, qi) => {
+    const block = box.querySelector('.q[data-index="' + qi + '"]');
+    const picked = block.querySelector('input[name="q' + qi + '"]:checked');
+    const tip = document.getElementById("tip" + qi);
+
+    block.querySelectorAll(".opt").forEach(o => o.classList.remove("right", "wrong"));
+
+    if (!picked) {
+      unanswered++;
+      block.querySelectorAll(".opt")[q.answer].classList.add("right");
+    } else {
+      const val = Number(picked.value);
+      if (val === q.answer) {
+        correct++;
+        block.querySelector('.opt[data-opt="' + val + '"]').classList.add("right");
+      } else {
+        block.querySelector('.opt[data-opt="' + val + '"]').classList.add("wrong");
+        block.querySelector('.opt[data-opt="' + q.answer + '"]').classList.add("right");
+      }
+    }
+
+    tip.textContent = "解析：" + q.tip;
+    tip.classList.add("show");
+  });
+
+  const scoreBox = document.getElementById("score");
+  let verdict = "";
+  if (correct === 5) verdict = "全对。你比大多数人清楚这件事。";
+  else if (correct >= 3) verdict = "基本过关，但还有盲区值得补。";
+  else verdict = "建议回「二十个领域」那页再看一遍。";
+
+  scoreBox.innerHTML = "你答对了 <b>" + correct + " / 5</b> 题。" +
+    (unanswered ? "（有 " + unanswered + " 题未作答）" : "") +
+    "<br>" + verdict;
+  scoreBox.classList.add("show");
+  scoreBox.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+</script>
+</body>
+</html>

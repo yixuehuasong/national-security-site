@@ -1,0 +1,116 @@
+/* 国家安全 人人有责 —— 全站样式 */
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:#0a1622;color:#e8eef3;
+  font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+  line-height:1.75;-webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+
+/* ---------- 导航 ---------- */
+.nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(10,22,34,.92);border-bottom:1px solid #1e3345;
+  backdrop-filter:blur(8px);
+}
+.nav .inner{
+  max-width:860px;margin:0 auto;padding:0 20px;
+  display:flex;align-items:center;justify-content:space-between;height:60px;
+}
+.brand{font-weight:700;font-size:15px;letter-spacing:.08em}
+.brand em{color:#c6182e;font-style:normal}
+.nav ul{display:flex;gap:18px;list-style:none;font-size:14px;color:#9bb0c3}
+.nav ul a:hover{color:#fff}
+.nav ul a.on{color:#fff;border-bottom:2px solid #c6182e;padding-bottom:4px}
+@media(max-width:560px){
+  .nav .inner{height:auto;padding:12px 16px;flex-direction:column;gap:8px}
+  .nav ul{gap:14px;font-size:13px}
+}
+
+/* ---------- 通用 ---------- */
+.wrap{max-width:860px;margin:0 auto;padding:0 20px}
+section{padding:64px 0}
+.eyebrow{color:#c6182e;font-size:12px;letter-spacing:.3em;font-weight:700;margin-bottom:14px}
+h1{font-size:clamp(38px,9vw,64px);line-height:1.12;font-weight:800;letter-spacing:.01em}
+h2{font-size:clamp(24px,6vw,32px);line-height:1.35;font-weight:800;margin-bottom:18px}
+h3{font-size:18px;margin-bottom:6px}
+p{color:#b9c9d6;font-size:16px;margin-bottom:16px}
+.lead{font-size:17px;color:#c8d6e2}
+.muted{color:#7d93a8;font-size:14px}
+
+/* ---------- 首页 ---------- */
+.hero{
+  position:relative;padding:96px 0 88px;overflow:hidden;
+  background:radial-gradient(circle at 50% 10%,#1b3149 0%,#0c1a27 48%,#0a1622 78%);
+}
+.hero .kicker{color:#d4a24c;font-size:13px;letter-spacing:.42em;margin-bottom:12px}
+.hero .date{color:#7d93a8;font-size:12px;letter-spacing:.3em;margin-bottom:36px}
+.hero h1 .second{display:inline-block;background:#c6182e;color:#fff;padding:0 .1em;margin-top:.08em}
+.hero .sub{margin-top:28px;color:#a8bccd;font-size:clamp(14px,3.8vw,17px);letter-spacing:.12em}
+.hero .actions{margin-top:40px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  display:inline-block;padding:12px 26px;border:1px solid #c6182e;border-radius:2px;
+  font-size:15px;letter-spacing:.06em;transition:.2s;
+}
+.btn.primary{background:#c6182e;color:#fff}
+.btn.primary:hover{background:#a8142a}
+.btn.ghost:hover{background:rgba(198,24,46,.12)}
+
+/* ---------- 首页卡片 ---------- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:8px}
+.card{
+  display:block;background:#12212e;border:1px solid #1e3345;border-radius:4px;
+  padding:22px 20px;transition:.2s;
+}
+.card:hover{border-color:#c6182e;transform:translateY(-2px)}
+.card .num{color:#4f6a82;font-size:11px;letter-spacing:.2em}
+.card h3{margin:6px 0 8px}
+.card p{font-size:14px;margin:0;color:#93a8ba}
+
+/* ---------- 二十个领域 ---------- */
+.fields{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:28px}
+@media(min-width:620px){.fields{grid-template-columns:repeat(3,1fr)}}
+.field{background:#12212e;border:1px solid #1e3345;border-radius:4px;padding:16px 16px 14px}
+.field .n{color:#4f6a82;font-size:11px;letter-spacing:.2em}
+.field .t{font-weight:700;font-size:17px;margin:2px 0 6px}
+.field .d{color:#93a8ba;font-size:13.5px;line-height:1.6}
+
+/* ---------- 答题 ---------- */
+.q{background:#12212e;border:1px solid #1e3345;border-radius:4px;padding:20px;margin-bottom:14px}
+.q .stem{font-size:16px;margin-bottom:14px;color:#e8eef3}
+.opt{
+  display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin-bottom:8px;
+  border:1px solid #1e3345;border-radius:3px;cursor:pointer;font-size:15px;color:#b9c9d6;
+  transition:.15s;
+}
+.opt:hover{border-color:#3d5a75}
+.opt input{margin-top:5px;accent-color:#c6182e}
+.opt.right{border-color:#2f8f5b;background:rgba(47,143,91,.12);color:#dff3e8}
+.opt.wrong{border-color:#c6182e;background:rgba(198,24,46,.12);color:#ffdfe3}
+.tip{font-size:13.5px;color:#8fa6ba;margin-top:6px;display:none}
+.tip.show{display:block}
+.submit{
+  background:#c6182e;color:#fff;border:0;border-radius:2px;
+  padding:13px 34px;font-size:15px;letter-spacing:.08em;cursor:pointer;
+}
+.submit:hover{background:#a8142a}
+.score{
+  margin-top:22px;padding:18px 20px;border:1px solid #1e3345;background:#0f1e2b;
+  border-radius:4px;font-size:16px;display:none;
+}
+.score.show{display:block}
+.score b{color:#d4a24c;font-size:22px}
+
+/* ---------- 关于 ---------- */
+.box{background:#12212e;border:1px solid #1e3345;border-radius:4px;padding:22px;margin-bottom:14px}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid #1e3345;color:#b9c9d6}
+th{color:#8fa6ba;font-weight:600;font-size:13px;letter-spacing:.06em}
+
+/* ---------- 页脚 ---------- */
+footer{
+  border-top:1px solid #1e3345;margin-top:20px;padding:36px 0 56px;
+  color:#546b80;font-size:13px;text-align:center;line-height:2;
+}
+footer .red{color:#c6182e}

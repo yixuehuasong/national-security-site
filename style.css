@@ -114,3 +114,8 @@ footer{
   color:#546b80;font-size:13px;text-align:center;line-height:2;
 }
 footer .red{color:#c6182e}
+/* ---------- 校徽 ---------- */
+footer .logo{
+  display:block;height:36px;width:auto;margin:0 auto 14px;
+  opacity:.92;
+}
